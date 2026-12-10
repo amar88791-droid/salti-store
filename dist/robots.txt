@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://salti-store.netlify.app/sitemap.xml
