@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://amar88791-droid.github.io/salti-store/sitemap.xml

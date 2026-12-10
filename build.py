@@ -1,8 +1,9 @@
 # مولّد موقع «سلّتي» — قالب «باور جل» بهوية سلّتي
 import os, json, html
 BASE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(BASE, "dist")
-DOMAIN = os.environ.get("SALTI_DOMAIN", "https://salti-store.netlify.app")
+OUT = os.path.join(BASE, "docs")
+DOMAIN = os.environ.get("SALTI_DOMAIN", "https://amar88791-droid.github.io/salti-store")
+PREFIX = os.environ.get("SALTI_PREFIX", "/salti-store")
 STORE = "https://2439298.sa.dukan.shop"
 AR = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 ar = lambda n: str(n).translate(AR)
@@ -238,4 +239,13 @@ import shutil
 shutil.copy(os.path.join(BASE, "style.css"), os.path.join(OUT, "style.css"))
 if os.path.exists(os.path.join(OUT, "img")): shutil.rmtree(os.path.join(OUT, "img"))
 shutil.copytree(os.path.join(BASE, "img"), os.path.join(OUT, "img"))
+# مسار الموقع على «جيت هب»
+import re as _re
+for root, _, files in os.walk(OUT):
+    for f in files:
+        if f.endswith(".html"):
+            fp = os.path.join(root, f); s = open(fp, encoding="utf-8").read()
+            s = _re.sub(r'(href|src)="/(?!/)', lambda m: f'{m.group(1)}="{PREFIX}/', s)
+            open(fp, "w", encoding="utf-8").write(s)
+open(os.path.join(OUT, ".nojekyll"), "w").write("")
 print("pages:", len(urls))
