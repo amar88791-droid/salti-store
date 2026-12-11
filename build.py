@@ -105,8 +105,11 @@ HEAD = """<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{DOMAIN}{ogimg}"><meta property="og:type" content="website">
 <link rel="icon" href="/img/logo.jpg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap"><link rel="stylesheet" href="/style.css">{ld}</head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/img/logo.jpg" alt="سلّتي"><span>سلّ<span class="brand-gold">تي</span></span></a>
-<nav class="main"><a href="/#products">كل المنتجات</a><a href="/#cats">الأقسام</a><a href="/how-to-order/">كيف تطلب</a><a href="/delivery/">التوصيل</a><a href="/blog/">نصائح</a><a href="{STORE}/cart" rel="nofollow">🛒 السلة</a></nav></div></header>"""
+<div class="announce">🚚 توصيل مجاني لكل المملكة • 💵 الدفع عند الاستلام<span class="x2"> • ↩️ إرجاع خلال ٧ أيام</span></div>
+<header class="top"><div class="wrap"><div class="top-row"><a class="logo" href="/"><img src="/img/logo.jpg" alt="سلّتي"><span>سلّ<span class="brand-gold">تي</span></span></a>
+<form class="search" action="/" onsubmit="event.preventDefault();var q=this.q.value.trim();location.href=document.querySelector('.logo').getAttribute('href')+'?q='+encodeURIComponent(q)+'#products'"><input name="q" placeholder="ابحث عن منتج… مبخرة، قطّاعة، عطر"><button type="submit">🔍</button></form>
+<div class="icons"><a href="/blog/"><span>💡</span>نصائح</a><a href="/delivery/"><span>🚚</span>التوصيل</a><a href="{STORE}/cart" rel="nofollow"><span>🛒</span>السلة</a></div></div>
+<nav class="catbar"><a href="/#products">كل المنتجات</a><a href="/#cat-kitchen">المطبخ</a><a href="/#cat-clean">التنظيف</a><a href="/#cat-bakhoor">البخور</a><a href="/#cat-perfume">العطور</a><a href="/#cat-beauty">العناية والجمال</a><a href="/#cat-car">السيارة</a><a href="/blog/">نصائح</a><a href="/how-to-order/">كيف تطلب</a></nav></div></header>"""
 
 SEALS = """<div class="seal-grid">
 <div class="seal-card"><div class="seal-icon">🚚</div><div><div class="seal-title">توصيل مجاني لكل المملكة</div><p class="seal-desc">من الرياض لجدة والدمام وأبها وتبوك، يوصلك لباب بيتك.</p></div></div>
@@ -120,6 +123,7 @@ def foot():
     return f"""<footer><div class="wrap"><div><h4>سلّتي</h4><p>متجر سعودي لكل احتياجات بيتك: المطبخ، التنظيف، العناية، البخور والعطور. توصيل مجاني لكل المملكة والدفع عند الاستلام.</p></div>
 <div><h4>الأقسام</h4>{cats}</div><div><h4>التوصيل</h4>{cities}<a href="/delivery/">كل المدن</a></div>
 <div><h4>معلومات</h4><a href="/how-to-order/">كيف تطلب</a><a href="/delivery/">التوصيل والإرجاع</a><a href="/blog/">نصائح وأفكار</a><a href="{STORE}/cart" rel="nofollow">سلة المشتريات</a></div></div></footer>
+<nav class="bottom-nav"><a href="/" class="on"><span>🏠</span>الرئيسية</a><a href="/#cats"><span>▦</span>الأقسام</a><a href="/blog/"><span>💡</span>نصائح</a><a href="{STORE}/cart" rel="nofollow"><span>🛒</span>السلة</a></nav>
 <script>
 (function(){{const t=document.querySelectorAll('[data-timer]');if(!t.length)return;const A=n=>String(n).padStart(2,'0').replace(/\\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 function tick(){{const now=new Date(),r=new Date(now.getTime()+(now.getTimezoneOffset()+180)*60000),e=new Date(r);e.setHours(23,59,59,0);e.setDate(e.getDate()+((5-e.getDay()+7)%7));
@@ -127,6 +131,9 @@ let s=Math.max(0,Math.floor((e-r)/1000));const d=Math.floor(s/86400);s%=86400;co
 t.forEach(x=>x.innerHTML='⏳ ينتهي العرض بعد: '+[[d,'يوم'],[h,'ساعة'],[m,'دقيقة'],[s,'ثانية']].map(([v,l])=>'<b>'+A(v)+'<small>'+l+'</small></b>').join(''));}}
 tick();setInterval(tick,1000);}})();
 document.querySelectorAll('.pack-tab').forEach(t=>t.addEventListener('click',()=>{{t.parentElement.querySelectorAll('.pack-tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');}}));
+const sl=document.querySelector('.slides');if(sl){{const ds=document.querySelectorAll('.dots i');let k=0;const n=sl.children.length;const go=i=>{{k=(i+n)%n;sl.scrollTo({{left:-k*sl.clientWidth,behavior:'smooth'}});ds.forEach((d,j)=>d.classList.toggle('on',j===k));}};sl.addEventListener('scroll',()=>{{const i=Math.round(Math.abs(sl.scrollLeft)/sl.clientWidth);ds.forEach((d,j)=>d.classList.toggle('on',j===i));k=i;}});setInterval(()=>go(k+1),5000);}}
+const qp=new URLSearchParams(location.search).get('q');if(qp){{const all=document.getElementById('all-grid');if(all){{let hit=0;all.querySelectorAll('.pcard').forEach(c=>{{const ok=c.innerText.includes(qp);c.style.display=ok?'':'none';hit+=ok;}});const h=document.getElementById('all-title');if(h)h.textContent=hit?'نتائج البحث عن «'+qp+'»':'ما لقينا «'+qp+'» — شوف كل المنتجات';if(!hit)all.querySelectorAll('.pcard').forEach(c=>c.style.display='');}}const si=document.querySelector('.search input');if(si)si.value=qp;}}
+const wl=document.querySelector('.welcome');if(wl){{let seen=null;try{{seen=localStorage.getItem('salti-w');}}catch(e){{}}if(!seen)setTimeout(()=>wl.classList.add('show'),2500);wl.addEventListener('click',e=>{{if(e.target===wl||e.target.closest('.x')||e.target.closest('.btn')){{wl.classList.remove('show');try{{localStorage.setItem('salti-w','1');}}catch(e){{}}}}}});}}
 const ri=document.querySelector('.radar-input');if(ri)ri.addEventListener('input',()=>{{const q=ri.value.trim();document.querySelectorAll('.radar-item').forEach(a=>a.style.display=!q||a.dataset.name.includes(q)?'':'none');}});
 </script></body></html>"""
 
@@ -138,9 +145,10 @@ def page(path, title, desc, body, ogimg="/img/582467_1.jpg", ld=""):
     return canon
 
 def pcard(p):
-    t1 = p["tiers"][0][1]; off = f'<span class="offer-chip">{esc(p["tiers"][1][2])}: {ar(p["tiers"][1][1])} ر.س</span>' if len(p["tiers"]) > 1 else ""
-    return f"""<a class="pcard" href="/p/{p['slug']}/"><span class="ptile"><img loading="lazy" src="{img(p)}" alt="{esc(p['n'])}"><span class="pbadge">{esc(p['badge'])}</span></span>
-<span class="pbody"><span class="pname">{esc(p['n'])}</span><span class="ptag">{esc(p['short'])}</span>{off}<span class="price-line">{ar(t1)} <small>ر.س — توصيل مجاني</small></span></span></a>"""
+    t1 = p["tiers"][0][1]; q2 = p["tiers"][1][0] if len(p["tiers"]) > 1 else 0
+    off = f'<span class="offer-chip">{"قطعتين" if q2==2 else ar(q2)+" قطع"} بـ {ar(p["tiers"][1][1])} ر.س</span>' if q2 else ""
+    return f"""<a class="pcard" href="/p/{p['slug']}/"><span class="ptile"><img loading="lazy" src="{img(p)}" alt="{esc(p['n'])}"><span class="pbadge">{esc(p['badge'])}</span><span class="ship">🚚 شحن مجاني</span><span class="heart">♡</span></span>
+<span class="pbody"><span class="pname">{esc(p['n'])}</span><span class="ptag">{esc(p['short'])}</span>{off}<span class="price-line">{ar(t1)} <small>ر.س</small></span></span></a>"""
 
 def packs(p, heading):
     tabs = ""
@@ -167,24 +175,30 @@ FAQ = """<div class="faq">
 urls = []
 # ===== الرئيسية
 deal = BY["582467"]
-cats_html = "".join(f'<a class="cat-card" href="#cat-{k}"><div class="e">{v[1]}</div><b>{v[0]}</b><small>{ar(sum(1 for p in P if k in p["c"]))} منتجات</small></a>' for k, v in CATS.items())
-cat_sections = ""
-for k, v in CATS.items():
-    items = [p for p in P if k in p["c"]]
-    cat_sections += f'<h2 id="cat-{k}">{v[1]} {v[0]}</h2><div class="grid g4">{"".join(pcard(p) for p in items)}</div>'
-home = f"""<section class="hero"><div class="wrap"><div class="phero-split"><div>
-<div class="hero-tag">🔥 توصيل مجاني لكل مناطق المملكة</div>
-<h1>سلّتي — <span class="gold-text">كل اللي يحتاجه بيتك في مكان واحد</span></h1>
-<p class="lead">أدوات مطبخ ذكية، تنظيف أسهل، عناية بالشعر، عطور ومباخر عصرية بلا فحم. منتجات من مستودعنا داخل السعودية، توصلك من ٢ إلى ٥ أيام، وتدفع لما يوصلك الطلب.</p>
-<div class="cta-row"><a class="btn btn-gold" href="#products">تسوّق الحين ↓</a><a class="btn btn-line" href="#deal">⚡ عرض الأسبوع</a></div>{SEALS}</div>
-<div class="hero-packshot" id="deal"><span class="packshot-badge">⚡ عرض الأسبوع</span><img src="{img(deal)}" alt="{esc(deal['n'])}" style="width:100%;border-radius:16px;background:#fff">
-<h3 style="margin-top:14px">{esc(deal['n'])}</h3><div class="price-line" style="justify-content:center">قطعتين بـ {ar(270)} ر.س <small>بدل {ar(358)}</small></div>
-<div class="timer" data-timer style="justify-content:center"></div><a class="btn btn-gold" style="width:100%" href="/p/{deal['slug']}/">شوف العرض</a></div></div></div></section>
-<section class="soft" id="cats"><div class="wrap"><h2>تسوّق حسب القسم</h2><div class="cat-grid">{cats_html}</div></div></section>
-<section id="products"><div class="wrap"><h2>كل المنتجات</h2><div class="grid g4">{"".join(pcard(p) for p in P)}</div>{cat_sections}</div></section>
-<section class="soft"><div class="wrap">{packs(deal, "🌙 صندوق هدايا رمضان يبدأ من المبخرة — اختر عرضك:")}</div></section>
-<section><div class="wrap"><h2>التوصيل لكل مدن المملكة</h2>{radar()}</div></section>
-<section class="soft"><div class="wrap"><h2>أسئلة تهمّك</h2>{FAQ}</div></section>"""
+CAT_IMG = {"kitchen":"582497","clean":"582500","bakhoor":"582467","perfume":"604958","beauty":"582504","car":"582509"}
+circles = "".join(f'<a class="circle" href="#cat-{k}"><span class="ring"><span><img src="{img(BY[CAT_IMG[k]])}" alt=""></span></span>{v[0]}<small>{ar(sum(1 for p in P if k in p["c"]))} منتجات</small></a>' for k, v in CATS.items())
+def hrow(title, items, more="#products"):
+    return f'<div class="box" style="margin-top:12px"><div class="rowhead"><h2>{title}</h2><a href="{more}">شوف الكل ‹</a></div><div class="hrow">{"".join(pcard(x) for x in items)}</div></div>'
+cat_sections = "".join(f'<div id="cat-{k}">{hrow(v[1]+" "+v[0], [p for p in P if k in p["c"]])}</div>' for k, v in CATS.items())
+slides = f"""<div class="slider"><div class="slides">
+<a class="slide" href="#products"><img class="bg" src="/img/banner.jpg" alt="سلّتي — كل اللي يحتاجه بيتك في مكان واحد"></a>
+<a class="slide promo g-orange" href="/p/{deal['slug']}/"><div><span class="pill">⚡ عرض الأسبوع</span><h2>المبخرة المحمولة<br>قطعتين بـ {ar(270)} ر.س</h2><p>وحدة للبيت ووحدة للسيارة — بلا فحم ولا جمر</p></div><img src="{img(deal)}" alt=""></a>
+<a class="slide promo g-navy" href="#cat-perfume"><div><span class="pill">🌸 وصل جديد</span><h2>عطور فاخرة<br>تدوم طول اليوم</h2><p>عطر درهم ومعه بخاخ جسم هدية</p></div><img src="{img(BY['604958'])}" alt=""></a>
+<a class="slide promo g-plum" href="#cat-kitchen"><div><span class="pill">🍳 المطبخ</span><h2>سلطة كاملة<br>بضغطة زر</h2><p>قطّاعات ومبشرات تخلّص شغلك بدقيقة</p></div><img src="{img(BY['582497'])}" alt=""></a>
+</div><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>"""
+best = [BY[i] for i in ["582467","582504","582497","604958","582499","582496","604957"]]
+deals = [p for p in P if len(p["tiers"]) > 1]
+home = f"""<div class="wrap">{slides}{SEALS}
+<div class="box" id="cats"><div class="rowhead"><h2>تسوّق حسب القسم</h2></div><div class="circles">{circles}</div></div>
+{hrow("🔥 الأكثر طلباً", best)}
+<div class="campaign g-orange" style="margin-top:12px" id="deal"><div><h2>⚡ عرض الأسبوع: المبخرة المحمولة</h2><p>قطعتين بـ {ar(270)} ر.س بدل {ar(358)} — وحدة للبيت ووحدة للسيارة</p><div class="timer" data-timer></div></div><a class="btn btn-line" style="border:0" href="/p/{deal['slug']}/">اطلب العرض</a></div>
+{hrow("💰 عروض القطعتين — وفّر أكثر", deals)}
+{cat_sections}
+<div class="box" style="margin-top:12px" id="products"><div class="rowhead"><h2 id="all-title">كل المنتجات</h2><span style="color:var(--dim);font-size:13px">{ar(len(P))} منتج</span></div><div class="grid g4" id="all-grid">{"".join(pcard(p) for p in P)}</div></div>
+<div class="campaign g-navy" style="margin-top:12px"><div><h2>🌙 صندوق هدايا رمضان</h2><p>المبخرة + شعلة الفحم + ستاند التبخير — كلها توصل بطلب واحد</p></div><a class="btn btn-line" style="border:0" href="/blog/ramadan-gifts-for-mom/">أفكار الهدايا</a></div>
+<div class="box" style="margin-top:12px"><div class="rowhead"><h2>🚚 التوصيل لمدينتك</h2><a href="/delivery/">كل المدن ‹</a></div>{radar()}</div>
+<div class="box" style="margin-top:12px"><div class="rowhead"><h2>أسئلة تهمّك</h2></div>{FAQ}</div></div>
+<div class="welcome"><div class="w"><button class="x" aria-label="إغلاق">✕</button><div class="wt">أهلاً فيك بسلّتي 👋<b>توصيل مجاني</b>لكل مدن المملكة</div><div class="wb"><p style="margin:0 0 12px">وتدفع لما يوصلك الطلب — بدون بطاقة ولا تحويل.</p><a class="btn btn-gold" style="width:100%" href="#products">تسوّق الحين</a></div></div></div>"""
 ld = '<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@type":"Store","name":"سلّتي","url":DOMAIN,"image":DOMAIN+"/img/logo.jpg","priceRange":"٨٩–١٩٩ ر.س","areaServed":"SA","paymentAccepted":"Cash on delivery"}, ensure_ascii=False) + '</script>'
 urls.append(page("", "سلّتي — كل اللي يحتاجه بيتك في مكان واحد | توصيل مجاني والدفع عند الاستلام",
                  "أدوات المطبخ والتنظيف والعناية والعطور والمباخر. توصيل مجاني لكل مدن السعودية خلال ٢–٥ أيام والدفع عند الاستلام.", home, ld=ld))
@@ -269,6 +283,6 @@ for root, _, files in os.walk(OUT):
             open(fp, "w", encoding="utf-8").write(s)
 open(os.path.join(OUT, ".nojekyll"), "w").write("")
 hp = os.path.join(OUT, "index.html"); hs = open(hp, encoding="utf-8").read()
-hs = hs.replace('<section class="soft"><div class="wrap"><h2>أسئلة تهمّك</h2>', f'<section><div class="wrap"><h2>💡 نصائح من سلّتي</h2><div class="grid g3">{BLOG_CARDS.replace(chr(34)+"/blog/", chr(34)+PREFIX+"/blog/").replace(chr(34)+"/img/", chr(34)+PREFIX+"/img/")}</div></div></section><section class="soft"><div class="wrap"><h2>أسئلة تهمّك</h2>', 1)
+hs = hs.replace('<div class="box" style="margin-top:12px"><div class="rowhead"><h2>أسئلة تهمّك</h2>', f'<div class="box" style="margin-top:12px"><div class="rowhead"><h2>💡 نصائح من سلّتي</h2><a href="{PREFIX}/blog/">كل النصائح ‹</a></div><div class="grid g3">{BLOG_CARDS.replace(chr(34)+"/blog/", chr(34)+PREFIX+"/blog/").replace(chr(34)+"/img/", chr(34)+PREFIX+"/img/")}</div></div><div class="box" style="margin-top:12px"><div class="rowhead"><h2>أسئلة تهمّك</h2>', 1)
 open(hp, "w", encoding="utf-8").write(hs)
 print("pages:", len(urls))
