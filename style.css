@@ -283,3 +283,5 @@ footer p { color: var(--text-dim); font-size: 13px; line-height: 1.7; }
 .sticky-buy{position:fixed;bottom:0;inset-inline:0;background:rgba(7,11,26,.96);border-top:1px solid var(--border-card);padding:10px 16px;display:none;gap:12px;align-items:center;justify-content:space-between;z-index:70}
 @media(max-width:760px){.sticky-buy{display:flex}}
 .sticky-buy b{color:var(--gold-primary);font-size:20px}
+.post h2{margin-top:28px}.post p,.post li{color:var(--text-muted);font-size:16.5px}.post ul{padding-right:20px}.post b{color:#fff}
+.post .grid{margin:14px 0}

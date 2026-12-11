@@ -106,7 +106,7 @@ HEAD = """<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><
 <link rel="icon" href="/img/logo.jpg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap"><link rel="stylesheet" href="/style.css">{ld}</head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/"><img src="/img/logo.jpg" alt="سلّتي"><span>سلّ<span class="brand-gold">تي</span></span></a>
-<nav class="main"><a href="/#products">كل المنتجات</a><a href="/#cats">الأقسام</a><a href="/how-to-order/">كيف تطلب</a><a href="/delivery/">التوصيل</a><a href="{STORE}/cart" rel="nofollow">🛒 السلة</a></nav></div></header>"""
+<nav class="main"><a href="/#products">كل المنتجات</a><a href="/#cats">الأقسام</a><a href="/how-to-order/">كيف تطلب</a><a href="/delivery/">التوصيل</a><a href="/blog/">نصائح</a><a href="{STORE}/cart" rel="nofollow">🛒 السلة</a></nav></div></header>"""
 
 SEALS = """<div class="seal-grid">
 <div class="seal-card"><div class="seal-icon">🚚</div><div><div class="seal-title">توصيل مجاني لكل المملكة</div><p class="seal-desc">من الرياض لجدة والدمام وأبها وتبوك، يوصلك لباب بيتك.</p></div></div>
@@ -119,7 +119,7 @@ def foot():
     cities = "".join(f'<a href="/delivery/{c[0]}/">التوصيل إلى {c[1]}</a>' for c in CITIES[:6])
     return f"""<footer><div class="wrap"><div><h4>سلّتي</h4><p>متجر سعودي لكل احتياجات بيتك: المطبخ، التنظيف، العناية، البخور والعطور. توصيل مجاني لكل المملكة والدفع عند الاستلام.</p></div>
 <div><h4>الأقسام</h4>{cats}</div><div><h4>التوصيل</h4>{cities}<a href="/delivery/">كل المدن</a></div>
-<div><h4>معلومات</h4><a href="/how-to-order/">كيف تطلب</a><a href="/delivery/">التوصيل والإرجاع</a><a href="{STORE}/cart" rel="nofollow">سلة المشتريات</a></div></div></footer>
+<div><h4>معلومات</h4><a href="/how-to-order/">كيف تطلب</a><a href="/delivery/">التوصيل والإرجاع</a><a href="/blog/">نصائح وأفكار</a><a href="{STORE}/cart" rel="nofollow">سلة المشتريات</a></div></div></footer>
 <script>
 (function(){{const t=document.querySelectorAll('[data-timer]');if(!t.length)return;const A=n=>String(n).padStart(2,'0').replace(/\\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 function tick(){{const now=new Date(),r=new Date(now.getTime()+(now.getTimezoneOffset()+180)*60000),e=new Date(r);e.setHours(23,59,59,0);e.setDate(e.getDate()+((5-e.getDay()+7)%7));
@@ -229,6 +229,26 @@ body = f"""<div class="wrap"><nav class="crumbs"><a href="/">الرئيسية</a
 <ol class="steps"><li>اختر المنتج والعرض اللي يناسبك (قطعة، قطعتين أو أكثر).</li><li>اضغط «اطلب الآن» واكتب اسمك وعنوانك ورقم جوالك.</li><li>بنتصل فيك نأكد الطلب، وبعدها نشحنه من مستودعنا داخل السعودية.</li><li>يوصلك خلال ٢–٥ أيام، تفحصه وتدفع كاش للمندوب.</li></ol>{SEALS}<h2>أسئلة تهمّك</h2>{FAQ}</div></section>"""
 urls.append(page("how-to-order/", "كيف تطلب | سلّتي", "طريقة الطلب من سلّتي بالدفع عند الاستلام خطوة بخطوة.", body))
 
+# ===== المدونة
+import sys as _sys
+_sys.path.insert(0, BASE)
+from articles import ARTICLES
+cards = ""
+for a in ARTICLES:
+    ap = BY[a["img"]]
+    rel = "".join(pcard(BY[i]) for i in a["related"])
+    body = f"""<div class="wrap"><nav class="crumbs"><a href="/">الرئيسية</a> › <a href="/blog/">نصائح</a> › {esc(a['title'])}</nav></div>
+<section class="hero"><div class="wrap" style="max-width:820px"><div class="hero-tag">💡 نصائح سلّتي</div><h1>{esc(a['title'])}</h1><p class="lead">{esc(a['desc'])}</p>
+<img src="{img(ap)}" alt="{esc(a['title'])}" style="width:100%;max-height:420px;object-fit:contain;background:#fff;border-radius:18px;margin:10px 0 20px">
+<article class="post">{a['body']}</article></div></section>
+<section class="soft"><div class="wrap"><h2>منتجات من المقال</h2><div class="grid g4">{rel}</div></div></section>"""
+    ald = '<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@type":"Article","headline":a["title"],"description":a["desc"],"image":DOMAIN+img(ap),"inLanguage":"ar","publisher":{"@type":"Organization","name":"سلّتي","logo":{"@type":"ImageObject","url":DOMAIN+"/img/logo.jpg"}},"datePublished":"2026-12-11"}, ensure_ascii=False) + '</script>'
+    urls.append(page(f"blog/{a['slug']}/", f"{a['title']} | سلّتي", a["desc"], body, ogimg=img(ap), ld=ald))
+    cards += f'<a class="pcard" href="/blog/{a["slug"]}/"><span class="ptile"><img loading="lazy" src="{img(ap)}" alt=""></span><span class="pbody"><span class="pname">{esc(a["title"])}</span><span class="ptag">{esc(a["desc"])}</span><span class="price-line">اقرأ المقال ←</span></span></a>'
+urls.append(page("blog/", "نصائح وأفكار للبيت والعناية | سلّتي", "مقالات ونصائح عملية عن البخور والعطور والمطبخ والهدايا من سلّتي.",
+  f'<div class="wrap"><nav class="crumbs"><a href="/">الرئيسية</a> › نصائح</nav></div><section class="hero"><div class="wrap"><h1>نصائح وأفكار <span class="gold-text">لبيتك</span></h1><p class="lead">حيل عملية للبخور والعطور والمطبخ والهدايا.</p><div class="grid g3">{cards}</div></div></section>'))
+BLOG_CARDS = cards
+
 # ===== 404 + sitemap + robots
 os.makedirs(OUT, exist_ok=True)
 open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write(HEAD.format(title="الصفحة غير موجودة | سلّتي", desc="", canon=DOMAIN, DOMAIN=DOMAIN, ogimg="/img/logo.jpg", ld="", STORE=STORE)
@@ -248,4 +268,7 @@ for root, _, files in os.walk(OUT):
             s = _re.sub(r'(href|src)="/(?!/)', lambda m: f'{m.group(1)}="{PREFIX}/', s)
             open(fp, "w", encoding="utf-8").write(s)
 open(os.path.join(OUT, ".nojekyll"), "w").write("")
+hp = os.path.join(OUT, "index.html"); hs = open(hp, encoding="utf-8").read()
+hs = hs.replace('<section class="soft"><div class="wrap"><h2>أسئلة تهمّك</h2>', f'<section><div class="wrap"><h2>💡 نصائح من سلّتي</h2><div class="grid g3">{BLOG_CARDS.replace(chr(34)+"/blog/", chr(34)+PREFIX+"/blog/").replace(chr(34)+"/img/", chr(34)+PREFIX+"/img/")}</div></div></section><section class="soft"><div class="wrap"><h2>أسئلة تهمّك</h2>', 1)
+open(hp, "w", encoding="utf-8").write(hs)
 print("pages:", len(urls))
